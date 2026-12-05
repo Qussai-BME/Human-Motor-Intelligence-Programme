@@ -4,6 +4,9 @@
 
 [![Validate HMI registry](https://github.com/Qussai-BME/Human-Motor-Intelligence-Programme/actions/workflows/validate.yml/badge.svg)](https://github.com/Qussai-BME/Human-Motor-Intelligence-Programme/actions/workflows/validate.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24850757.svg)](https://doi.org/10.5281/zenodo.24850757)
+
+
 **Programme website:** [qussai-bme.github.io](https://qussai-bme.github.io/)
 
 Human Motor Intelligence is a six-study research programme investigating how motor-related information can be decoded from physiological signals, evaluated across participants and modalities, and translated responsibly into computational and simulated action.
