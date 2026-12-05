@@ -63,15 +63,59 @@ def main() -> int:
         print(f"WROTE: {len(expected.splitlines())} file checksums")
         return 0
 
-    actual = MANIFEST.read_bytes() if MANIFEST.exists() else b""
 
-    if actual != expected.encode("utf-8"):
-        print(
-            "FAIL: BUNDLE_MANIFEST.sha256 is missing or stale; "
-            "run python scripts/build_manifest.py --write",
-            file=sys.stderr,
+    actual = MANIFEST.read_text(encoding="utf-8") if MANIFEST.exists() else ""
+
+    if actual != expected:
+        def parse_manifest(content: str):
+            entries = {}
+            malformed = []
+
+            for line_number, line in enumerate(content.splitlines(), 1):
+                if not line.strip():
+                    continue
+
+                if "  " not in line:
+                    malformed.append((line_number, line))
+                    continue
+
+                digest, path = line.split("  ", 1)
+
+                if len(digest) != 64 or path in entries:
+                    malformed.append((line_number, line))
+                    continue
+
+                entries[path] = digest
+
+            return entries, malformed
+
+        expected_map, _ = parse_manifest(expected)
+        actual_map, malformed = parse_manifest(actual)
+
+        missing = sorted(set(expected_map) - set(actual_map))
+        extra = sorted(set(actual_map) - set(expected_map))
+        changed = sorted(
+            path for path in set(expected_map) & set(actual_map)
+            if expected_map[path] != actual_map[path]
         )
+
+        print("FAIL: Manifest mismatch", file=sys.stderr)
+        print(f"Expected entries: {len(expected_map)}", file=sys.stderr)
+        print(f"Actual entries:   {len(actual_map)}", file=sys.stderr)
+
+        for label, paths in (
+            ("MISSING", missing),
+            ("EXTRA", extra),
+            ("HASH MISMATCH", changed),
+        ):
+            for path in paths[:30]:
+                print(f"{label}: {path}", file=sys.stderr)
+
+        for line_number, line in malformed[:20]:
+            print(f"MALFORMED LINE {line_number}: {line}", file=sys.stderr)
+
         return 1
+
 
     print(f"PASS: {len(expected.splitlines())} file checksums match")
     return 0
