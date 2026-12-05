@@ -1,0 +1,91 @@
+{
+  "programme": "Human Motor Intelligence",
+  "records": [
+    {
+      "paper": "P1",
+      "type": "research_archive_code_and_results",
+      "doi": "10.5281/zenodo.21940345",
+      "url": "https://doi.org/10.5281/zenodo.21940345"
+    },
+    {
+      "paper": "P2",
+      "type": "software_and_results_archive",
+      "version": "2.0.0",
+      "doi": "10.5281/zenodo.23136515",
+      "url": "https://doi.org/10.5281/zenodo.23136515"
+    },
+    {
+      "paper": "P2",
+      "type": "superseded_historical_software_archive",
+      "version": "1.0.0",
+      "doi": "10.5281/zenodo.21940501",
+      "url": "https://doi.org/10.5281/zenodo.21940501",
+      "active": false
+    },
+    {
+      "paper": "P3",
+      "type": "protocol_code_and_results_archive",
+      "version": "1.1",
+      "doi": "10.5281/zenodo.22768799",
+      "url": "https://doi.org/10.5281/zenodo.22768799"
+    },
+    {
+      "paper": "P4",
+      "type": "software",
+      "version": "1.0.2",
+      "doi": "10.5281/zenodo.24834663",
+      "url": "https://doi.org/10.5281/zenodo.24834663"
+    },
+    {
+      "paper": "P4",
+      "type": "derived_predictions_and_statistics",
+      "version": "1.0.2",
+      "doi": "10.5281/zenodo.24835790",
+      "url": "https://doi.org/10.5281/zenodo.24835790"
+    },
+    {
+      "paper": "P5",
+      "type": "software",
+      "version": "1.0.1",
+      "doi": "10.5281/zenodo.24834683",
+      "url": "https://doi.org/10.5281/zenodo.24834683"
+    },
+    {
+      "paper": "P5",
+      "type": "derived_features_predictions_and_statistics",
+      "version": "1.0.1",
+      "doi": "10.5281/zenodo.24835533",
+      "url": "https://doi.org/10.5281/zenodo.24835533"
+    },
+    {
+      "paper": "P6",
+      "type": "software_concept_doi_all_versions",
+      "doi": "10.5281/zenodo.24759804",
+      "url": "https://doi.org/10.5281/zenodo.24759804",
+      "latest_repository_version": "1.0.1"
+    },
+    {
+      "paper": "P6",
+      "type": "historical_software_version_record",
+      "version": "1.0.0",
+      "doi": "10.5281/zenodo.24759805",
+      "url": "https://doi.org/10.5281/zenodo.24759805",
+      "active": false,
+      "status": "version 1.0.0; latest repository version is 1.0.1"
+    },
+    {
+      "paper": "P6",
+      "type": "derived_data_and_provenance",
+      "doi": "10.5281/zenodo.24761201",
+      "url": "https://doi.org/10.5281/zenodo.24761201"
+    },
+    {
+      "paper": "HMI",
+      "type": "historical_programme_archive",
+      "version": "1.2.0",
+      "doi": "10.5281/zenodo.23406267",
+      "url": "https://doi.org/10.5281/zenodo.23406267",
+      "active": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Cite the individual paper repository and its paper-level DOI when reusing study-specific code or evidence. Cite this HMI registry only when referencing the programme structure or evidence index."
+title: "Human Motor Intelligence — Research Programme Registry"
+type: software
+version: "2.0.0"
+date-released: 2026-12-04
+authors:
+  - family-names: "Adlbi"
+    given-names: "Qussai"
+    orcid: "https://orcid.org/0009-0000-7667-1992"
+abstract: "Programme registry and evidence-governance index for six independent studies on cross-subject biosignal decoding, EEG and multimodal evaluation, and simulated intent-to-action control. This repository does not combine the paper codebases or redistribute raw datasets."
+keywords:
+  - Human Motor Intelligence
+  - biosignal processing
+  - surface electromyography
+  - electroencephalography
+  - cross-subject generalization
+  - unsupervised domain adaptation
+  - multimodal fusion
+  - simulated control
+license: Apache-2.0
+repository-code: "https://github.com/Qussai-BME/Human-Motor-Intelligence-Programme"
+preferred-citation:
+  type: software
+  title: "Human Motor Intelligence — Research Programme Registry"
+  authors:
+    - family-names: "Adlbi"
+      given-names: "Qussai"
+      orcid: "https://orcid.org/0009-0000-7667-1992"
+  year: 2026
+  version: "2.0.0"

@@ -1,0 +1,466 @@
+{
+  "programme": "Human Motor Intelligence",
+  "programme_acronym": "HMI",
+  "registry_version": "2.0.0",
+  "last_reconciled": "2026-12-04",
+  "purpose": "Canonical index of six independent research studies. The individual paper repositories and their versioned archives remain the source of truth for paper-level code, results, datasets, and release records.",
+  "tracks": [
+    {
+      "id": "semg",
+      "name": "Surface EMG Motor Decoding",
+      "papers": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "id": "eeg",
+      "name": "EEG and Multimodal Motor Decoding",
+      "papers": [
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "id": "control",
+      "name": "Reliable Intent-to-Action Systems",
+      "papers": [
+        "P6"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "P1",
+      "order": 1,
+      "track": "semg",
+      "short_title": "Rest-Class Metric Integrity",
+      "title": "Rest-Class Metric Inflation in Zero-Calibration Cross-Subject sEMG: A Three-Database LOSO Benchmark Across Intact-Limb and Transradial Amputee Populations",
+      "repository": "https://github.com/Qussai-BME/sEMG-Zero-Calibration-LOSO-Benchmark",
+      "resources": [
+        {
+          "type": "research_archive_code_and_results",
+          "label": "P1 Zenodo archive",
+          "doi": "10.5281/zenodo.21940345",
+          "url": "https://doi.org/10.5281/zenodo.21940345"
+        }
+      ],
+      "dataset": {
+        "name": "NinaPro",
+        "cohorts": [
+          {
+            "id": "DB2",
+            "participants": 40,
+            "population": "intact-limb"
+          },
+          {
+            "id": "DB3",
+            "participants": 11,
+            "population": "transradial amputees"
+          },
+          {
+            "id": "DB7",
+            "participants": 22,
+            "population": "mixed"
+          }
+        ],
+        "total_participants": 73
+      },
+      "protocol": {
+        "evaluation": "strict zero-calibration LOSO",
+        "representation": "420-dimensional hand-crafted features",
+        "models": [
+          "XGBoost",
+          "LDA",
+          "LinearSVC",
+          "Random Forest",
+          "naive from-scratch CNN-1D baseline"
+        ]
+      },
+      "key_observations": [
+        "XGBoost DB7 accuracy 65.96%, Macro-F1 27.14%",
+        "XGBoost DB2 accuracy 54.64%, Macro-F1 21.89%",
+        "XGBoost DB3 accuracy 43.46%, Macro-F1 4.01%",
+        "DB3 Rest recall 97.5%; active-gesture accuracy 3.6%"
+      ],
+      "manuscript_status": {
+        "value": "Under review",
+        "source": "P1 README.md in supplied repository snapshot"
+      },
+      "reproduction_boundary": "The repository contains the research pipeline, validation results, figures, and supporting analysis. Source NinaPro recordings remain subject to the upstream dataset's access and terms.",
+      "claims_not_supported": [
+        "clinical validation",
+        "general superiority of hand-crafted features over deep learning",
+        "universal generalisation beyond the three evaluated cohorts"
+      ]
+    },
+    {
+      "id": "P2",
+      "order": 2,
+      "track": "semg",
+      "short_title": "Reference MiniROCKET and Unsupervised Domain Adaptation",
+      "title": "Cross-Subject sEMG Gesture Recognition with Reference MiniROCKET: A Multi-Seed Benchmark of Unsupervised Domain Adaptation on NinaPro DB2, DB3 and DB7",
+      "repository": "https://github.com/Qussai-BME/MiniROCKET-sEMG-CrossSubject-DomainAdaptation",
+      "resources": [
+        {
+          "type": "software_and_results_archive",
+          "version": "2.0.0",
+          "doi": "10.5281/zenodo.23136515",
+          "url": "https://doi.org/10.5281/zenodo.23136515"
+        }
+      ],
+      "superseded_resources": [
+        {
+          "version": "1.0.0",
+          "doi": "10.5281/zenodo.21940501",
+          "url": "https://doi.org/10.5281/zenodo.21940501",
+          "status": "superseded; do not use its numerical results or conclusions",
+          "type": "superseded_historical_software_archive"
+        }
+      ],
+      "dataset": {
+        "name": "NinaPro",
+        "cohorts": [
+          {
+            "id": "DB2",
+            "participants": 40
+          },
+          {
+            "id": "DB3",
+            "participants": 11
+          },
+          {
+            "id": "DB7",
+            "participants": 22
+          }
+        ],
+        "held_out_participants": 73
+      },
+      "protocol": {
+        "evaluation": "capped-pool subject-held-out evaluation; not full-source-pool LOSO",
+        "representation": "sktime MiniRocketMultivariate, 10,000 kernels and 9,996 PPV features, with ridge classifier",
+        "source_pool": "first 10–11 source subjects in subject-ID order up to a 50,000-window cap",
+        "target_data": "unlabeled calibration repetitions from the held-out participant; calibration and final-test repetitions are disjoint",
+        "conditions": [
+          "Raw",
+          "Centering (descriptive only; excluded from inferential statistics because it is identical to Raw)",
+          "CORAL",
+          "TCA",
+          "Subspace Alignment"
+        ],
+        "seeds": [
+          42,
+          123,
+          2024,
+          7,
+          999
+        ],
+        "method_fold_seed_evaluations": 1825
+      },
+      "key_observations": [
+        "Mean accuracy (%) Raw/CORAL: DB7 20.7/22.0; DB3 8.9/8.4; DB2 11.5/12.5",
+        "CORAL reduced covariance distance by 81–90% across 365 fold-seed evaluations",
+        "TCA did not show a significant accuracy gain; Subspace Alignment reduced accuracy"
+      ],
+      "manuscript_status": {
+        "value": "Not stated in the current repository snapshot",
+        "source": "P2 README.md and CHANGELOG.md"
+      },
+      "reproduction_boundary": "NinaPro data are not included. The deterministic source-pool cap and offline class-stratified target calibration/test split are protocol features; the latter is an evaluation convenience, not a deployment protocol.",
+      "claims_not_supported": [
+        "strict zero-calibration",
+        "full source-pool LOSO",
+        "uniform improvement from UDA",
+        "any use of v1.0.0 results"
+      ]
+    },
+    {
+      "id": "P3",
+      "order": 3,
+      "track": "semg",
+      "short_title": "Lite-DAN and Adversarial Domain Adaptation",
+      "title": "Adversarial Domain Confusion and Feature-Covariance Alignment Do Not Close the Cross-Subject Generalization Gap in Surface EMG Gesture Recognition: A Systematic Zero-Calibration LOSO Study Across Three NinaPro Cohorts",
+      "repository": "https://github.com/Qussai-BME/LiteDAN-cross-subject-sEMG",
+      "resources": [
+        {
+          "type": "protocol_code_and_results_archive",
+          "version": "1.1",
+          "doi": "10.5281/zenodo.22768799",
+          "url": "https://doi.org/10.5281/zenodo.22768799"
+        }
+      ],
+      "dataset": {
+        "name": "NinaPro",
+        "cohorts": [
+          {
+            "id": "DB2",
+            "participants": 40,
+            "population": "intact-limb"
+          },
+          {
+            "id": "DB3",
+            "participants": 11,
+            "population": "transradial amputees"
+          },
+          {
+            "id": "DB7",
+            "participants": 22,
+            "population": "mixed"
+          }
+        ],
+        "total_participants": 73
+      },
+      "protocol": {
+        "evaluation": "strict zero-calibration LOSO",
+        "experiments": 27,
+        "model_fits": 657,
+        "feature_representation": "618-dimensional hybrid features reduced to 308 per fold using leakage-safe ANOVA selection",
+        "model_families": [
+          "LDA",
+          "Random Forest",
+          "XGBoost",
+          "multi-source CORAL",
+          "Lite-DAN with GRL and no-GRL configurations"
+        ]
+      },
+      "key_observations": [
+        "No-GRL Lite-DAN matched or significantly outperformed full adversarial Lite-DAN on every cohort",
+        "Multi-source CORAL significantly degraded accuracy on DB7",
+        "Classical models significantly outperformed Lite-DAN on DB3",
+        "Mean pairwise subject-difficulty Spearman correlation across approaches: 0.65–0.80"
+      ],
+      "manuscript_status": {
+        "value": "Submitted for publication (2026)",
+        "source": "P3 README.md in supplied repository snapshot"
+      },
+      "reproduction_boundary": "Raw NinaPro archives and multi-gigabyte extracted feature caches are not included; reproduction requires obtaining the upstream data and regenerating caches.",
+      "claims_not_supported": [
+        "adversarial adaptation never works",
+        "all domain adaptation methods are ineffective",
+        "clinical or prosthetic-device validation"
+      ]
+    },
+    {
+      "id": "P4",
+      "order": 4,
+      "track": "eeg",
+      "short_title": "OpenBMI Cross-Subject EEG Validation",
+      "title": "P4 — Strict Zero-Calibration EEG Motor-Imagery Decoding on OpenBMI: A Protocol-Transparent, Participant-Held-Out Evaluation of Five Fixed EEG Decoders",
+      "repository": "https://github.com/Qussai-BME/P4-OpenBMI-Research",
+      "resources": [
+        {
+          "type": "software",
+          "version": "1.0.2",
+          "doi": "10.5281/zenodo.24834663",
+          "url": "https://doi.org/10.5281/zenodo.24834663"
+        },
+        {
+          "type": "derived_predictions_and_statistics",
+          "version": "1.0.2",
+          "doi": "10.5281/zenodo.24835790",
+          "url": "https://doi.org/10.5281/zenodo.24835790"
+        }
+      ],
+      "source_data": {
+        "name": "OpenBMI NEMAR derivative nm000338",
+        "version": "1.0.5",
+        "doi": "10.82901/nemar.nm000338",
+        "url": "https://doi.org/10.82901/nemar.nm000338"
+      },
+      "dataset": {
+        "participants": 54,
+        "classes": [
+          "left-hand imagery",
+          "right-hand imagery"
+        ],
+        "predictions": 54000
+      },
+      "protocol": {
+        "evaluation": "strict zero-calibration 54-fold LOSO",
+        "models": 5,
+        "primary_endpoint": "Macro-F1",
+        "secondary_endpoints": [
+          "balanced accuracy",
+          "accuracy"
+        ]
+      },
+      "key_observations": [
+        "Mean Macro-F1 range: 0.5968–0.6363",
+        "Friedman omnibus: chi-square(4)=13.48, p=0.0091",
+        "No pairwise Macro-F1 comparison remained significant after Holm correction",
+        "Compact CNN–TCN exceeded the other four models on the secondary balanced-accuracy endpoint after Holm correction"
+      ],
+      "manuscript_status": {
+        "value": "Not stated in the current repository snapshot",
+        "source": "P4 README.md, CITATION.cff, and release records"
+      },
+      "reproduction_boundary": "The software re-derives participant metrics and statistical inference from retained trial-level predictions. It does not rerun raw BDF preprocessing, feature extraction, or model fitting; raw recordings, intermediate feature caches, and weights are not included.",
+      "claims_not_supported": [
+        "full raw-EEG-to-prediction reproduction",
+        "a confirmed Macro-F1 model ranking after Holm correction",
+        "BCI illiteracy diagnosis",
+        "clinical readiness"
+      ]
+    },
+    {
+      "id": "P5",
+      "order": 5,
+      "track": "eeg",
+      "short_title": "EEG–EMG Multimodal Fusion",
+      "title": "P5 — EEG–EMG Fusion for Eleven-Class Motor Imagery on Jeong2020",
+      "repository": "https://github.com/Qussai-BME/P5-Jeong2020-EEG-EMG-Research",
+      "resources": [
+        {
+          "type": "software",
+          "version": "1.0.1",
+          "doi": "10.5281/zenodo.24834683",
+          "url": "https://doi.org/10.5281/zenodo.24834683"
+        },
+        {
+          "type": "derived_feature_caches_predictions_and_statistics",
+          "version": "1.0.1",
+          "doi": "10.5281/zenodo.24835533",
+          "url": "https://doi.org/10.5281/zenodo.24835533"
+        }
+      ],
+      "source_data": {
+        "name": "Jeong2020 NEMAR derivative nm000311",
+        "version": "1.0.2",
+        "doi": "10.82901/nemar.nm000311",
+        "url": "https://doi.org/10.82901/nemar.nm000311"
+      },
+      "dataset": {
+        "source_participants": 25,
+        "analysed_participants": 24,
+        "classes": 11,
+        "trials_per_participant": 550,
+        "total_trial_records": 13200
+      },
+      "protocol": {
+        "evaluation": "strict 24-fold LOSO",
+        "pipelines": [
+          "EEG-only LDA",
+          "EMG-only LDA",
+          "early-fusion LDA",
+          "late-fusion LDA"
+        ],
+        "primary_endpoint": "Macro-F1",
+        "secondary_endpoints": [
+          "accuracy",
+          "balanced accuracy"
+        ]
+      },
+      "key_observations": [
+        "Mean Macro-F1: EEG 0.081270; EMG 0.048437; early fusion 0.075407; late fusion 0.080516",
+        "All four pipeline means were below the stratified-dummy reference 0.0905",
+        "Neither fusion pipeline improved over EEG-only after Holm correction",
+        "The omnibus test was driven by the low EMG-only condition"
+      ],
+      "manuscript_status": {
+        "value": "Not stated in the current repository snapshot",
+        "source": "P5 README.md, CITATION.cff, and release records"
+      },
+      "reproduction_boundary": "Public reproduction begins from 24 derived feature caches and covers cache-to-model-to-prediction-to-statistics. Raw BDF recordings and event TSV files are not included and raw-to-feature extraction is not reproduced.",
+      "claims_not_supported": [
+        "fusion is universally ineffective",
+        "EMG contains no useful information",
+        "raw recording-to-feature extraction is reproduced",
+        "clinical or online BCI claim"
+      ]
+    },
+    {
+      "id": "P6",
+      "order": 6,
+      "track": "control",
+      "short_title": "Confidence-Gated Intent-to-Action Control",
+      "title": "Decoder Accuracy Alone Does Not Determine Control Utility: A Full-Cohort EEG Replay and Emulator Study of Confidence Gating in a Simulated Pick-and-Place Controller",
+      "repository": "https://github.com/Qussai-BME/P6-EEGMMIDB-Research",
+      "resources": [
+        {
+          "type": "software_concept_doi",
+          "doi": "10.5281/zenodo.24759804",
+          "url": "https://doi.org/10.5281/zenodo.24759804",
+          "version_scope": "all software versions; current repository CFF identifies v1.0.1"
+        },
+        {
+          "type": "derived_data_and_provenance",
+          "doi": "10.5281/zenodo.24761201",
+          "url": "https://doi.org/10.5281/zenodo.24761201"
+        }
+      ],
+      "source_data": {
+        "name": "PhysioNet EEGMMIDB",
+        "version": "1.0.0",
+        "doi": "10.13026/C28G6P",
+        "url": "https://doi.org/10.13026/C28G6P"
+      },
+      "dataset": {
+        "initial_participants": 109,
+        "retained_participants": 105,
+        "epochs": 4725,
+        "runs": [
+          "R04",
+          "R08",
+          "R12"
+        ]
+      },
+      "protocol": {
+        "decoder_configurations": {
+          "cross_subject": [
+            "D1",
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "within_subject_reference": [
+            "D5"
+          ]
+        },
+        "episodes": {
+          "Arm E": 27000,
+          "Arm R1": 19750,
+          "Arm S": 25600,
+          "X0": 100,
+          "analytical_total_excluding_X0": 72350
+        },
+        "R0": "not executed; zero of the 60 required historical C1 trace files were available",
+        "R1": "sample-and-hold replay: each epoch-level prediction repeated across ten 100-ms windows; not continuous or online EEG"
+      },
+      "key_observations": [
+        "Best reported cross-subject decoder balanced accuracy: 0.597 for D3",
+        "D4 raw had 66.48% task-completion rate among D1–D4",
+        "D4 false-grasp rate: 43.94%",
+        "D4 cue-correct success: 22.54%",
+        "D5 raw task completion 66.53% is a within-subject reference and not directly comparable to D1–D4"
+      ],
+      "manuscript_status": {
+        "value": "Not stated in current P6 software repository record",
+        "source": "P6 README.md and CITATION.cff"
+      },
+      "reproduction_boundary": "The released package does not provide a clean-room end-to-end rerun from raw EDF recordings. Arm S is exploratory. The simulator is not a physical robot or surgical robot; no clinical or real-time control claim is made.",
+      "claims_not_supported": [
+        "real-time EEG control",
+        "physical or surgical robot control",
+        "clinical efficacy",
+        "R0 results",
+        "direct comparison of D5 with D1–D4",
+        "full raw-EDF-to-control clean-room reproduction"
+      ],
+      "current_software_version": "1.0.1",
+      "historical_resources": [
+        {
+          "type": "software_version",
+          "version": "1.0.0",
+          "doi": "10.5281/zenodo.24759805",
+          "url": "https://doi.org/10.5281/zenodo.24759805",
+          "status": "historical version-specific record; current repository version is 1.0.1"
+        }
+      ]
+    }
+  ],
+  "publication_policy": {
+    "peer_reviewed_publications": [],
+    "note": "Software and data DOIs are not article-publication evidence. Manuscript status is displayed only when stated in the current paper-repository snapshot or separately verified."
+  }
+}

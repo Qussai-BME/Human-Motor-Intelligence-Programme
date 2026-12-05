@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human Motor Intelligence output and DOI registry",
+  "type": "object",
+  "required": [
+    "programme",
+    "records"
+  ],
+  "properties": {
+    "programme": {
+      "const": "Human Motor Intelligence"
+    },
+    "records": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "paper",
+          "type",
+          "doi",
+          "url"
+        ],
+        "properties": {
+          "paper": {
+            "enum": [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "HMI"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "doi": {
+            "type": "string",
+            "pattern": "^10\\.\\d{4,9}/\\S+$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://doi\\.org/10\\."
+          },
+          "version": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human Motor Intelligence canonical paper registry",
+  "type": "object",
+  "required": [
+    "programme",
+    "programme_acronym",
+    "registry_version",
+    "last_reconciled",
+    "purpose",
+    "tracks",
+    "papers",
+    "publication_policy"
+  ],
+  "properties": {
+    "programme": {
+      "const": "Human Motor Intelligence"
+    },
+    "programme_acronym": {
+      "const": "HMI"
+    },
+    "registry_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "last_reconciled": {
+      "type": "string",
+      "format": "date"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 20
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/track"
+      }
+    },
+    "papers": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/paper"
+      }
+    },
+    "publication_policy": {
+      "type": "object",
+      "required": [
+        "peer_reviewed_publications",
+        "note"
+      ],
+      "properties": {
+        "peer_reviewed_publications": {
+          "type": "array"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "track": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "papers"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "semg",
+            "eeg",
+            "control"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "papers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "doiResource": {
+      "type": "object",
+      "required": [
+        "type",
+        "doi",
+        "url"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doi": {
+          "type": "string",
+          "pattern": "^10\\.\\d{4,9}/\\S+$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://doi\\.org/10\\."
+        },
+        "version": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "version_scope": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "paper": {
+      "type": "object",
+      "required": [
+        "id",
+        "order",
+        "track",
+        "short_title",
+        "title",
+        "repository",
+        "resources",
+        "reproduction_boundary",
+        "claims_not_supported"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "track": {
+          "enum": [
+            "semg",
+            "eeg",
+            "control"
+          ]
+        },
+        "short_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/Qussai-BME/"
+        },
+        "resources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/doiResource"
+          }
+        },
+        "superseded_resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/doiResource"
+          }
+        },
+        "historical_resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/doiResource"
+          }
+        },
+        "reproduction_boundary": {
+          "type": "string",
+          "minLength": 20
+        },
+        "claims_not_supported": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "key_observations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "manuscript_status": {
+          "type": "object"
+        },
+        "dataset": {
+          "type": "object"
+        },
+        "source_data": {
+          "type": "object"
+        },
+        "protocol": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
