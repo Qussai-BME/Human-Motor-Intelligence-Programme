@@ -15,7 +15,8 @@ def calculate() -> str:
     for path in sorted(p for p in ROOT.rglob("*") if p.is_file() and p != MANIFEST):
         if any(part in EXCLUDED_DIRS for part in path.relative_to(ROOT).parts):
             continue
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        normalized = path.read_bytes().replace(b"\r\n", b"\n")
+        digest = hashlib.sha256(normalized).hexdigest()
         lines.append(f"{digest}  {path.relative_to(ROOT).as_posix()}")
     return "\n".join(lines) + "\n"
 
