@@ -1,4 +1,5 @@
 cff-version: 1.2.0
+https://doi.org/10.5281/zenodo.24850757
 message: "Cite the individual paper repository and its paper-level DOI when reusing study-specific code or evidence. Cite this HMI registry only when referencing the programme structure or evidence index."
 title: "Human Motor Intelligence — Research Programme Registry"
 type: software
