@@ -5,7 +5,7 @@ This file records only statuses supported by the supplied current repository sna
 | Study | Manuscript status supported by current repository | Public code/data record |
 |---|---|---|
 | P1 | P1 README badge and BibTeX note report **under review** | GitHub repository + Zenodo `21940345` |
-| P2 | Current P2 README/CHANGELOG do not state a verified manuscript decision | v2.0.0 archive `23136515`; v1.0.0 `21940501` is superseded |
+| P2 | README states: submitted to a peer-reviewed journal (December 2026)  | v2.0.0 archive `23136515`; v1.0.0 `21940501` is superseded |
 | P3 | P3 README says **submitted for publication, 2026** | Protocol v1.1 archive `22768799` |
 | P4 | Current software/data release documents do not state manuscript submission or acceptance | Software `24834663`; derived predictions/statistics `24835790` |
 | P5 | Current software/data release documents do not state manuscript submission or acceptance | Software `24834683`; derived data `24835533` |
