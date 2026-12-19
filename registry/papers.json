@@ -164,7 +164,7 @@
         "TCA did not show a significant accuracy gain; Subspace Alignment reduced accuracy"
       ],
       "manuscript_status": {
-        "value": "Not stated in the current repository snapshot",
+        "value": "Submitted to a peer-reviewed journal (2026)",
         "source": "P2 README.md and CHANGELOG.md"
       },
       "reproduction_boundary": "NinaPro data are not included. The deterministic source-pool cap and offline class-stratified target calibration/test split are protocol features; the latter is an evaluation convenience, not a deployment protocol.",
